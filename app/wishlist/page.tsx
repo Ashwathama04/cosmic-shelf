@@ -15,10 +15,32 @@ export default function WishlistPage() {
     }
   }, [])
 
-  const [items, setItems] = useState(() => {
-    const stored = localStorage.getItem("cosmic-wishlist")
-    return stored ? JSON.parse(stored) : []
-  })
+  const [items, setItems] = useState<any[]>([])
+  const [wishlistLoaded, setWishlistLoaded] = useState(false)
+
+  useEffect(() => {
+    try {
+      const stored =
+        window.localStorage.getItem("cosmic-shelf-wishlist") ??
+        window.localStorage.getItem("cosmic-wishlist")
+
+      const parsed = stored ? JSON.parse(stored) : []
+      setItems(Array.isArray(parsed) ? parsed : [])
+    } catch {
+      setItems([])
+    } finally {
+      setWishlistLoaded(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!wishlistLoaded) return
+
+    window.localStorage.setItem(
+      "cosmic-shelf-wishlist",
+      JSON.stringify(items),
+    )
+  }, [items, wishlistLoaded])
 
   useEffect(() => {
     localStorage.setItem("cosmic-wishlist", JSON.stringify(items))
