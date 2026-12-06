@@ -1,0 +1,114 @@
+/* Tailwind base styles with cosmic custom properties */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cosmic CSS custom properties */
+:root {
+  --cosmic-deep: #0a0a2e;
+  --cosmic-navy: #1a1a3e;
+  --cosmic-indigo: #2d1b4e;
+  --cosmic-violet: #4a2c6a;
+  --cosmic-cyan: #6dd5ed;
+  --cosmic-gold: #d4a853;
+  --cosmic-amber: #ffb84d;
+  --cosmic-foreground: #f0f4f8;
+  --cosmic-muted: #7d8da8;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-duration: 0.01ms !important;
+    --transition-speed: 0.01ms !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cosmic-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cosmic-indigo);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cosmic-cyan);
+}
+
+/* Focus visible */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--cosmic-cyan);
+  outline-offset: 2px;
+}
+
+/* Custom cursor */
+@media (pointer: fine) {
+  .cursor-cosmic {
+    cursor: none;
+  }
+  .cursor-cosmic::before {
+    content: "";
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle, var(--cosmic-gold) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+  }
+  .cursor-cosmic::after {
+    content: "";
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--cosmic-gold);
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-cosmic {
+    display: none !important;
+  }
+}
+
+/* Reduced motion class */
+.reduced-motion * {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0.01ms !important;
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--cosmic-indigo) 25%, var(--cosmic-cyan) 50%, var(--cosmic-indigo) 75%);
+  background-size: 200% 100%;
+  animation: skeleton 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Reduced particles */
+@media (max-width: 768px) {
+  .particle-high {
+    display: none !important;
+  }
+}
